@@ -13,6 +13,10 @@ def main():
         raise ValueError("entry must be 1 to 200 characters")
     if "  " in line:
         raise ValueError("entry must not contain double spaces")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing space")
+    if not line.endswith("."):
+        raise ValueError("entry must end with a period")
     out = Path("/output")
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(line, encoding="utf-8")
